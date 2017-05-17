@@ -12,6 +12,18 @@ For this, the Hit class can be reused: It has a constructor with a string as a p
 Additionally, the evaluation class implements some basic analysis methods useful for data analysis. It is written to be used in the ROOT data analysis framwork using graph and histogram classes of it.
 
 ## The XML configuration file
-The contents of the XML configuration file is described in the configuration page.
+The contents of the XML configuration file is described in the [configuration page](https://github.com/RSKIT/Readout_Simulation/wiki/The-Configuration-File).
 In general, the XML tree consists of two parts: The detector description and the Simulation/Event Generation description.
 Additionally, a log file and standard pixel sizes can be specified.
+
+## Batch Processing
+To simulate a detector the program is called with the configuration file as a parameter:
+
+`./build/rome 'mysimulation.xml'`
+
+For batch processing, all files are daisy-chained as parameters in the call of the simulation program.
+The files can also be provided using pipelining of the bash console: The names of the files to simulate are piped to the simulation program:
+
+`ls simulation*.xml | ./build/rome`
+
+A combination of the two methods is not implemented. If one argument is passed, the file names passed through pipelining are ignored.
