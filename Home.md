@@ -13,8 +13,10 @@ Additionally, the evaluation class implements some basic analysis methods useful
 
 ## The XML configuration file
 The contents of the XML configuration file is described in the [configuration page](https://github.com/RSKIT/Readout_Simulation/wiki/The-Configuration-File).
-In general, the XML tree consists of two parts: The detector description and the Simulation/Event Generation description.
+In general, the XML tree consists of three parts: The detector description, the Simulation/Event Generation description and the stopping conditions.
 Additionally, a log file and standard pixel sizes can be specified.
+
+Example files are provided alongside with the source code as several XML files.
 
 ## Batch Processing
 To simulate a detector the program is called with the configuration file as a parameter:
