@@ -82,8 +82,10 @@ There are only two name restrictions: The state name "synchronisation" is execut
 Additionally, the names are required to be unique, or else only the first state with the given name will be used.
 
 The state has two sorts of commands to execute:
-1. commands to always execute in the state
-2. commands on the state transition. These are defined inside the state transition and are only executed when the condition for the state transition is fulfilled.
+1. commands to execute in the state
+2. commands in the state transition. These are defined inside the state transition and are only executed when the condition for the state transition is fulfilled.
+
+The order of the state transitions is important, as they are tested in the order they are written in the configuration file enabling the user to reduce the amount of typing needed for the later state transitions.
 
 ### Commands
 Commands are specified by the `<Action/>` node. They can trigger loading of buffers (detector control), change registers or print information to the command line. The command is specified as the `what` parameter of the `<Action/>` node. The other parameters are the `parameter` text parameter specifying the command and the floating point parameter `value`. Their effects differ on the commands and will be explained at the specific paragraph.
@@ -108,8 +110,17 @@ To give the user an insight into what is going on inside the simulated detector,
 * `printcounter` writes the value of the counter specified in `parameter` to the command line. If the counter does not exist, zero will be returned. `value` determines the adding of the end line character (add for not zero)
 
 ### State Transitions
+State transitions define the transitions of the state machine including the conditions under which the transition happens. It is necessary that for any case a state transition is defined or the simulation will abort with a state machine error.
+A state transition is defined using the `<StateTransition/>` node. Its parameters are `nextstate`, a text parameter for the name of the next state, and `delay` specifying a number of clock cycles in which the state machine does nothing. If the name in `nextstate` does not name a different state, the state machine will abort the simulation.
 
-### Conditions
+Inside the state transition, there are one condition for this
+
+
+#### Conditions
+...
+Here also commands are possible, but only two are accepted:
+* `getcountervalue`: puts the value of the counter specified in `parameter` in the comparison.
+* `hitsavailable`: puts the number of hits in a specific kind of buffer in the comparison. The kind of buffer is specified in `parameter` where an address name or an empty string for all buffers is to be put.
 
 ## The Event Generator
 ...
