@@ -1,32 +1,85 @@
-The root node of the tree is the "Simulation" node containing all information about one simulation. To start several simulations at once, a separate XML file has to be created for each of them. For more information see [Home/Batch Processing](https://github.com/RSKIT/Readout_Simulation/wiki/Home).
+The root node of the tree is the `<Simulation/>` node containing all information about one simulation. To start several simulations at once, a separate XML file has to be created for each of them. For more information see [Home/Batch Processing](https://github.com/RSKIT/Readout_Simulation/wiki/Home).
 
 ## The Log File
 To write some information about the simulation to a file, a child node is added to the Simulation node.
-This node has the name "Logging" and the parameter "filename" specified the name of the file to write the log to.
+This node has the name `<Logging/>` and the parameter `filename` specified the name of the file to write the log to.
 When including several of those nodes in a single file, only the last occurrence is used.
 
 ## Ending conditions
-The end conditions for the simulation are set with the "SimulationEnd" node included as a direct child node of the Simulation node.
-The parameter "t" sets the maximum number of clock cycles for the simulation. A number of "-1" sets this number to unlimited.
-The other parameter is "stopdelay". It is only active if "t" is missing or set to -1. In this case, the simulation stops after the number of cycles written in this parameter if no more events are pending to be inserted and no hits are inside the detector.
+The end conditions for the simulation are set with the `<SimulationEnd/>` node included as a direct child node of the Simulation node.
+The parameter `t` sets the maximum number of clock cycles for the simulation. A number of "-1" sets this number to unlimited.
+The other parameter is `stopdelay`. It is only active if `t` is missing or set to -1. In this case, the simulation stops after the number of cycles written in this parameter if no more events are pending to be inserted and no hits are inside the detector.
 
 ## The Standard Pixel
-To reduce the lines necessary for the description of the detector, a standard pixel size can be specified. For this, a node labeled "Standardpixel" has to be inserted as a direct child of the Simulation node.
-Its parameters "x","y" and "z" are the dimensions of the pixel if no special pixel size is provided.
-This pixel size is used for all pixels **after** its occurrence and **before** the next "Standardpixel" node.
+To reduce the lines necessary for the description of the detector, a standard pixel size can be specified. For this, a node labeled `<Standardpixel/>` has to be inserted as a direct child of the Simulation node.
+Its parameters `x`, `y` and `z` are the dimensions of the pixel if no special pixel size is provided.
+This pixel size is used for all pixels **after** its occurrence and **before** the next `<Standardpixel/>` node.
 When implementing several detectors, the standard pixel size can be changed between the detectors.
 
 ## The Detector
-The detector 
+The detector is the structure representing the physical chip. It is included as `<Detector/>` node. But instead of writing out data via data lines, the data is written to files if the file names are provided. If they are not, the information will be lost.
+The successfully read out hits are written to the file specified by the parameter `outputfile` and the lost hits are written to the file specified by `losthitfile`.
+In order to have several detectors in one simulation, the detector has an address which is used in combination with an address name. The address name is set via the parameter `addrname` and the address is set by the parameter `addr`.
+
+Each data output line is represented by a Readout Cell.
+
+The detector node can contain readout cells and a state machine. If several state machines are provided, only the last one will be considered.
 
 ### The Readout Cell
+The Readout Cell is represented by the `<ROC/>` node. It represents any buffer structure on the real chip. To cope with the different use cases, the readout cell has to be configured:
+* The address is completed with the address name of the readout cell. The corresponding parameters are `addr` and `addrname`. While the address is a number, the address name is a text string which is supposed to identify the role of the readout cell as e.g. in "EndOfColumn".
+* optionally, the default address name for subordinate readout cells can be specified. The attribute for this is `childaddrname`. It is used if the subordinate readout cell does not specify its own address name. The default value of this parameter is the own address name with a leading letter "c": `"c" + addrname`.
+* To implement identical buffers connected to a structure in parallel, only one is written with the parameter `queuelength` giving the number of buffers in parallel.
+* For the readout of pixels, the parameter `pptb` can be set as a boolean parameter. At the moment, this is the only option as for e.g. Column-Drain Readout only one pixel is inside a readoutcell and the OR-function between the pixels does not have any effect.
+* For the readout of subordinate readout cells, zero suppression can be turned on and off. The default value is on. The boolean parameter is `zerosuppression`.
+* For buffers in parallel (`queuelength > 1`), the readout scheme of the buffers can differ. At the moment, two options are implemented: The FIFO buffer and the priority buffer. In the first case, the hits are read out in the order as they arrive in the buffer structure. In the second case, the hits are placed in the first empty buffer and when reading, the first occupied buffer is read out.
+The parameter for this is `buffertype`. The default value is the FIFO buffer and the options are "PrioBuffer" and "FIFOBuffer". An incorrect value will be interpreted as "FIFOBuffer".
+* When reading from subordinate readout cells, there are several possibilities how it is done. This behaviour can be changed via the parameter `readoutmechanism`:
+    - The first option is to not read when no buffer is empty. This behaviour is called "NoReadOnFull" and is the default value.
+    - The second option is "NoOverWrite" where the hits are always read and deleted from the subordinate structure but only written in the own buffer if there is space available. If there is no space, the hits are lost and their loss is logged in the "losthitfile" of the detector.
+    - The third option is "OverWrite" where the oldest hit in the own buffer structure is replaced by the new one.
+    - The fourth option is "OneByOne" which is used to connect buffers of the same "queuelength" in parallel. The simulation will abort when those lengths do not match or several subordinate readout cells exist. A use case of this is that two consecutive flags exist in a buffer which is implemented several times in parallel on the detector. In this case, the buffer index is not saved a second time as it is the same as for the subordinate buffer.
+* To include delays in a readout buffer or a triggered readout, a delay can be added via the parameter `ReadoutDelay`. With a value larger than zero, the hit occupies the buffer, but a read attempt will return an invalid hit. Only after the specified delay the hit can be read out again. The standard value is "0", but if the hit is to be read out in the same clock cycle as it is shifted in the readout cell, this value has to be set to "-1".
+* Triggered readout can also be implemented where a trigger signal has to be present at the time at which the hit would become readable in its current buffer. The boolean parameter for this is `Triggered`. Its default value is false.
+
+The readout cell node can contain subordinate readout cell nodes, pixel nodes and multiplication nodes.
 
 ### The Pixel
+The `<Pixel/>` node describes one pixel with its properties.
+Those properties are the address `addr` and the address name `addrname` providing the reference to the specific pixel object in the readout data. For some architectures it can be more convenient to name the readout cell containing the pixel objet "Pixel" and the pixel object for example "PixelDiode". the default value is "pix".
+The other properties are provided as subordinate nodes:
+* The origin of the active pixel volume -- i.e. the depleted region -- is provided by the node `<Position/>` where the parameters `x`, `y` and `z` are the coordinates. The origin of the volume is located at the edge with the smaller coordinates (not absolute).
+* The size of the pixel is specified by the `<Size/>` node again with the dimensions `x`, `y` and `z`. If a standard pixel size has been defined, this node can be omitted.
+* The `<Threshold/>` node defines the minimum amount of charge that has to be generated inside the pixel for a signal to be generated. The value has to be provided as the parameter `thr`.
+* The efficiency of the pixel can also be changed via the `<Efficiency/>` node where the parameter `n` provides the value. The default value is "1".
 
 ### The Multiplication Node
+To reduce the amount of text necessary for the description of the whole detector, structures of readout cells and pixels can be multiplied and shifted. For this an `<NTimes/>` node is written around the structure to multiply.
+Its parameter `n` provides the number of instances of the structure are to generate and the parameters `x`, `y` and `z` provide the shift between two neighbouring structures.
+The address of the top structure(s) are incremented for each copy starting at the provided value.
+
+The multiplication node can also directly contain itself to rapidly generate for example subcolumns:
+```
+<NTimes n="2" x="120" y="0" z="0">
+    <NTimes n="100" x="0" y="40" z="0">
+        <Pixel>
+            ...
+        </Pixel>
+    </NTimes>
+</NTimes>
+```
+This example generates 100 pixels with a pitch of 40 µm and then copies the 100 pixels to form an arrangement of 2 times 100 pixels.
 
 ## The State Machine
-...
+The state machine is defined in the `<StateMachine/>` node. It consists of an arbitrary number of states. The transitions belong to the states and are therefore not included directly in the state machine but in the states.
+
+### State Machine States
+
+### Commands
+
+### State Transitions
+
+### Conditions
 
 ## The Event Generator
 ...
