@@ -136,15 +136,26 @@ Those values can originate from three sources:
     * `hitsavailable`: puts the number of hits in a specific kind of buffer in the comparison. The kind of buffer is specified in `"parameter"` where an address name or an empty string for all buffers is to be put.
 * a nested comparison node. To enable complex logic, the comparison structure is build recursive
 ```
-<Comparison relation="Smaller">
+<Comparison relation="And">
     <Lvalue>
-        <Action what="getcountervalue" parameter="delay"/>
+        <Comparison relation="Smaller">
+            <Lvalue>
+                <Action what="getcountervalue" parameter="delay"/>
+            </Lvalue>
+            <Rvalue value="42"/>
+        </Comparison>
     </Lvalue>
     <Rvalue>
-
+        <Comparison relation="Equal">
+            <Lvalue value="42"/>
+            <Rvalue>
+                <Action what="hitsavailable" parameter=""/>
+            </Rvalue>
+        </Comparison>
     </Rvalue>
 </Comparison>
 ```
+The order of `<Lvalue/>` and `<Rvalue/>` does not matter.
 
 ## The Event Generator
 ...
