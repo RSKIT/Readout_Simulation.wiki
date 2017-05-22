@@ -29,3 +29,11 @@ The files can also be provided using pipelining of the bash console: The names o
 `ls simulation*.xml | ./build/rome`
 
 A combination of the two methods is not implemented. If one argument is passed, the file names passed through pipelining are ignored.
+
+## Installation
+This simulation is build using SCONS to ease the building process. Therefore, it has to be installed or the compilation has to be done by hand. At least for Ubuntu, SCONS is in the standard repositories (and preinstalled) and can be installed typing:
+```
+sudo apt-get install scons
+``` 
+Now, SCONS can be called from the directory containing the source documents. Maybe the user has to create a new folder `build`.
+Then the system is ready for use. For more information about starting simulations, see [Batch Processing](#BatchProcessing)
