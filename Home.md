@@ -19,10 +19,11 @@ Additionally, a log file and standard pixel sizes can be specified.
 Example files are provided alongside with the source code as several XML files.
 
 ## Batch Processing
-To simulate a detector the program is called with the configuration file as a parameter:
-
-`./build/rome 'mysimulation.xml'`
-
+To simulate a detector, the program is called with the configuration file as a parameter:
+```
+./build/rome 'mysimulation.xml'
+```
+This call assumes, that the call is executed from the source directory.
 For batch processing, all files are daisy-chained as parameters in the call of the simulation program.
 The files can also be provided using pipelining of the bash console: The names of the files to simulate are piped to the simulation program:
 
@@ -35,5 +36,8 @@ This simulation is build using SCONS to ease the building process. Therefore, it
 ```
 sudo apt-get install scons
 ``` 
-Now, SCONS can be called from the directory containing the source documents. Maybe the user has to create a new folder `build`.
+Now, SCONS can be called from the directory containing the source documents. Maybe the user has to create a new folder `build`. This is done by simply calling
+```
+scons
+```
 Then the system is ready for use. For more information about starting simulations, see [Batch Processing](#BatchProcessing)
