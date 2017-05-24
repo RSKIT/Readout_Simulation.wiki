@@ -2,7 +2,9 @@
 
 Welcome to the ROME wiki!
 
-This project aims to simulate the readout architecture of synchronous detector chips. It is configured via an XML file containing
+The name is short for "ReadOut Modelling Environment". The colloseum was chosen as it both is a sight in Rome and resembles a barrel tracker with the arches corresponding the detector modules.
+
+The project aims to simulate the readout architecture of synchronous detector chips. It is configured via an XML file containing
 * the detector's buffer structure
 * the detector's pixel geometries and their arrangement
 * optionally the detector's state machine
