@@ -43,6 +43,11 @@ The parameter for this is `"buffertype"`. The default value is the FIFO buffer a
 * Triggered readout can also be implemented where a trigger signal has to be present at the time at which the hit would become readable in its current buffer. The boolean parameter for this is `"Triggered"`. Its default value is false.
 
 The readout cell node can contain subordinate readout cell nodes, pixel nodes and multiplication nodes.
+Additionally, it can contain a Combinatory Logic node: `<PixelLogic/>`. Its purpose is to implement logic structures to determine whether the cluster will generate a hit or not.
+This `<PixelLogic/>` node has a parameter `"operator"` which provides the logic operation between the signals inside of it. The options are "Or", "And", "Xor", "Nor", "Nand", "Xnor" and "Not". They apply between all objects inside this node (except for the not which takes into account only the first object).
+Inside the node, `<Pixel/>` nodes and subordinate `<PixelLogic/>` nodes are allowed.
+The `<Pixel/>` node differs slightly from the one outside the `<PixelLogic/>` node as it only provides the address (parameter `"addr"`) and the ownership of the pixel (boolean parameter `"own"`). These "pixels" are only addresses of pixels which have to be defined in the readoutcell containing this `<PixelLogic/>` node.
+The default value for `"own"` is false. Only pixels with `own="1"` contribute to the resulting group address pattern. The other pixels are for reference. One use case is to use pixels of neighbouring groups to determine where the hit is to be saved. In this case the neighbouring pixels will be defined a second time as a reference pixel in the other group with `own="0"`.
 
 ### The Pixel
 The `<Pixel/>` node describes one pixel with its properties.
