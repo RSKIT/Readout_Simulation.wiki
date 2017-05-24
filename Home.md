@@ -1,3 +1,5 @@
+![ROME Logo](https://github.com/RSKIT/Readout_Simulation/blob/master/Logo_6.png)
+
 Welcome to the ROME wiki!
 
 This project aims to simulate the readout architecture of synchronous detector chips. It is configured via an XML file containing
