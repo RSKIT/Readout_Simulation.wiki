@@ -173,6 +173,7 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
 * The event generation depends on random numbers. For those, a seed value can be specified in the `<Seed/>` node. Its parameter `"x0"` sets the seed if its value is not equal to zero. For a value of "0", the seed is taken from the current time.
 * The earliest time at which the first event can occur is set using the `<EventStart/>` node and its parameter `"t"` provided in timestamps.
 * The total number of events is specified in the `<NumEvents/>` node and its parameter `"n"`.
+* In addition to the newly generated tracks, pre-generated hits can be loaded from files. This is done using the `<InputFile/>` node. It has three parameters of which two are optional. The file to load from is specified by the parameter `"filename"`. The optional parameters are `"timeshift"` which denotes the time to add to the event timestamps from the file and the boolean parameter `"sort"` which will trigger sorting of the whole event queue after the loading of the file. Its default value is true. However, the new events are generated after loading the XML file and therefore the new events are not sorted with the loaded hits.
 
 ### Triggered Signal Generation
 For simulations with triggered readout cells, also trigger information can be generated for the events. This is done using three nodes:
