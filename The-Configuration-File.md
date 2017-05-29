@@ -4,6 +4,7 @@ The root node of the tree is the `<Simulation/>` node containing all information
 To write some information about the simulation to a file, a child node is added to the Simulation node.
 This node has the name `<Logging/>` and the parameter `"filename"` specified the name of the file to write the log to.
 When including several of those nodes in a single file, only the last occurrence is used.
+The attribute `"printdetectors"` adds the description text for the detectors to the log file.
 
 ## Ending conditions
 The end conditions for the simulation are set with the `<SimulationEnd/>` node included as a direct child node of the Simulation node.
