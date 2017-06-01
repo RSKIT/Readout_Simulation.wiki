@@ -90,6 +90,7 @@ A state machine state consists of commands to execute and state transitions indi
 
 There are only two name restrictions: The state name "synchronisation" is executed on every falling edge of the clock driving the state machine without respect to the state transitions. It can be used as a normal state machine state with state transitions, but when it is not used as a normal state the state transitions can be omitted.
 Additionally, the names are required to be unique, or else only the first state with the given name will be used.
+The order of the state has only one restriction: The starting state has to be written as first state or -- in case the synchronisation state is the first one -- as the second state.
 
 The state has two sorts of commands to execute:
 1. commands to execute in the state
