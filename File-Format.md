@@ -2,4 +2,4 @@ The data can be loaded using the Evaluation class for ROOT 5.34/34. It is provid
 
 The data format consists of basic information about the hit (eventID, time stamp, charge, dead time), the address (split up to the different buffer names) and the readout time stamps for each buffer structure.
 
-A details will be provided soon.
+More details will be provided soon.
