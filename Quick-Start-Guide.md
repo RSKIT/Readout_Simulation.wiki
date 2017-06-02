@@ -315,6 +315,7 @@ In principle, the simulation can now be started. However, the chip's characteris
 </EventGenerator>
 ```
 The charge numbers have to match the units resulting from the charge scaling.
+The parameters "filename" and "resolution" describe the writing out of the resulting spline function. They can be left out to avoid generating this output file. The resolution gives the granularity of the points written out to the file.
 
 ## Running the Simulation
 After saving the configuration file the simulation can be run. This is done by calling the program with the configuration file(s) as parameters. The output files will be created relative to the folder from which the program is called for relative paths, or in the folder selected for absolute paths:
