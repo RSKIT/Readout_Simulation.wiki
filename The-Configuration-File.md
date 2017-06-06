@@ -169,6 +169,8 @@ Those values can originate from three sources:
 The order of `<Lvalue/>` and `<Rvalue/>` does not matter.
 
 ## The Event Generator
+** This section needs an update (some structures missing and a structure replaced) **
+
 The Event Generator has several configuration parameters affecting different aspects of the simulation. All of those parameters are written in subordinate nodes described in the following paragraphs.
 
 ### Particle Track Settings
