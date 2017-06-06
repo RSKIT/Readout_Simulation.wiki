@@ -20,7 +20,9 @@ The contents of the XML configuration file is described in the [configuration pa
 In general, the XML tree consists of three parts: The detector description, the Simulation/Event Generation description and the stopping conditions.
 Additionally, a log file and standard pixel sizes can be specified.
 
-Example files are provided alongside with the source code as several XML files.
+Example files are provided alongside with the source code as several XML files in the folder "examplefiles".
+
+**With the latest commit, the XML structure was slightly changed to be more consistent. The configuration page is not updated jet.**
 
 ## Batch Processing
 To simulate a detector, the program is called with the configuration file as a parameter:
