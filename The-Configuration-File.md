@@ -169,8 +169,6 @@ Those values can originate from three sources:
 The order of `<Lvalue/>` and `<Rvalue/>` does not matter.
 
 ## The Event Generator
-** This section needs an update (some structures missing and a structure replaced) **
-
 The Event Generator has several configuration parameters affecting different aspects of the simulation. All of those parameters are written in subordinate nodes described in the following paragraphs.
 
 ### Particle Track Settings
@@ -179,9 +177,14 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
 * The inclination angle distribution can be changed using the `<InclinationSigma/>` node. The parameter is `"sigma"` which is the sigma of a Gaussian distribution of the inclination angle measured in radians.
 * The time between the events can be changed using the `<EventRate/>` node. It sets the decay constant for an exponential decay forming the distribution of the time differences between events. The parameter `"f"` is the average number of events per time stamp. Whether this value is the absolute value for the whole detector or only a value per square micrometer depends on the boolean parameter `"absolute"`: For `absolute="0"` the value is interpreted as rate per area and for "1" it is used as absolute rate which is the default setting.
 * The event generation depends on random numbers. For those, a seed value can be specified in the `<Seed/>` node. Its parameter `"x0"` sets the seed if its value is not equal to zero. For a value of "0", the seed is taken from the current time.
-* The earliest time at which the first event can occur is set using the `<EventStart/>` node and its parameter `"t"` provided in timestamps.
-* The total number of events is specified in the `<NumEvents/>` node and its parameter `"n"`.
+* The total number of events is specified in the `<NumEvents/>` node and its parameter `"n"`. The earliest time possible for the first event is specified with the parameter `"start"`.
 * In addition to the newly generated tracks, pre-generated hits can be loaded from files. This is done using the `<InputFile/>` node. It has three parameters of which two are optional. The file to load from is specified by the parameter `"filename"`. The optional parameters are `"timeshift"` which denotes the time to add to the event timestamps from the file and the boolean parameter `"sort"` which will trigger sorting of the whole event queue after the loading of the file. Its default value is true. However, the new events are generated after loading the XML file and therefore the new events are not sorted with the loaded hits.
+* The third option is to include events from physics simulation output. To be more precise, data from ITk simulations stored in ROOT-trees can be used. This is done adding a `<ITkEvents/>` node: Its parameters are
+    * the `"filename"` of the ROOT file containing the data
+    * the first entry in the tree to use as the parameter `"firstelement"`. Its standard value is "0".
+    * the number of elements starting from the first element to use is specified with the parameter `"numelements"`. Its default value is "-1", indicating the use of all elements after the first element.
+    * the event times are generated in the same way as for the particle tracks. The parameter `"starttime"` specifies the earliest time possible for the first event. The default value is "0".
+    * The last option is to sort the resulting pixel hits chronologically. This is done via the boolean parameter `"sort"`. By default, the events are not sorted.
 
 ### Triggered Signal Generation
 For simulations with triggered readout cells, also trigger information can be generated for the events. This is done using three nodes:
