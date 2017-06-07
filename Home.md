@@ -22,8 +22,6 @@ Additionally, a log file and standard pixel sizes can be specified.
 
 Example files are provided alongside with the source code as several XML files in the folder "examplefiles".
 
-**With the latest commit, the XML structure was slightly changed to be more consistent. The configuration page is not updated jet.**
-
 ## Batch Processing
 To simulate a detector, the program is called with the configuration file as a parameter:
 ```
@@ -38,14 +36,15 @@ The files can also be provided using pipelining of the bash console: The names o
 A combination of the two methods is not implemented. If one argument is passed, the file names passed through pipelining are ignored.
 
 ## Installation
-Since commit [5f546ee905cb2a43d40107901e8b5526496fbbc0](https://github.com/RSKIT/Readout_Simulation/commit/5f546ee905cb2a43d40107901e8b5526496fbbc0) the simulation is linked against CERN's data analysis framework [ROOT](https://root.cern.ch). Therefore it has to be installed following the instructions on the website. Whether the versions in the Ubuntu/Debian package repositories are sufficient was not tested by now.
+Since commit [5f546ee905cb2a43d40107901e8b5526496fbbc0](https://github.com/RSKIT/Readout_Simulation/commit/5f546ee905cb2a43d40107901e8b5526496fbbc0), the simulation is linked against CERN's data analysis framework [ROOT](https://root.cern.ch) version 5.34/36. Therefore, it has to be installed following the instructions on the website: [Building ROOT](https://root.cern.ch/building-root). The latest release of ROOT 5 is [ROOT 5.34/36](https://root.cern.ch/content/release-53436). Whether the versions in the Ubuntu/Debian package repositories ("root-system") are sufficient was not tested by now.
 
-This simulation is build using SCONS to ease the building process. Therefore, it has to be installed or the compilation has to be done by hand. At least for Ubuntu, SCONS is in the standard repositories (and preinstalled) and can be installed typing:
+This simulation is build using SCONS to ease the building process. Therefore, it has to be installed or the compilation has to be done by hand. At least for Ubuntu, SCONS is in the standard repositories (and pre-installed) and can be installed typing:
 ```
 sudo apt-get install scons
 ``` 
 Now, SCONS can be called from the directory containing the source documents. Maybe the user has to create a new folder `build`. This is done by simply calling
 ```
+mkdir build
 scons
 ```
 Then the system is ready for use. For more information about starting simulations, see [Batch Processing](#BatchProcessing)
