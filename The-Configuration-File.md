@@ -47,6 +47,7 @@ The parameter for this is `"buffertype"`. The default value is the FIFO buffer a
 * To include delays in a readout buffer or a triggered readout, a delay can be added via the parameter `"ReadoutDelay"`. With a value larger than zero, the hit occupies the buffer, but a read attempt will return an invalid hit. Only after the specified delay the hit can be read out again. The standard value is "0", but if the hit is to be read out in the same clock cycle as it is shifted in the readout cell, this value has to be set to "-1".
 * Triggered readout can also be implemented where a trigger signal has to be present at the time at which the hit would become readable in its current buffer. The boolean parameter for this is `"Triggered"`. Its default value is false.
 
+#### Combinatory Pixel Logic
 The readout cell node can contain subordinate readout cell nodes, pixel nodes and multiplication nodes.
 Additionally, it can contain a Combinatory Logic node: `<PixelLogic/>`. Its purpose is to implement logic structures to determine whether the cluster will generate a hit or not.
 This `<PixelLogic/>` node has a parameter `"operator"` which provides the logic operation between the signals inside of it. The options are "Or", "And", "Xor", "Nor", "Nand", "Xnor" and "Not". They apply between all objects inside this node (except for the not which takes into account only the first object).
