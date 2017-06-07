@@ -35,6 +35,8 @@ The files can also be provided using pipelining of the bash console: The names o
 
 A combination of the two methods is not implemented. If one argument is passed, the file names passed through pipelining are ignored.
 
+The files are loaded just in time, i.e. whe two files are passed to the simulation, the second file is loaded when the first simulation finished.
+
 ## Installation
 Since commit [5f546ee905cb2a43d40107901e8b5526496fbbc0](https://github.com/RSKIT/Readout_Simulation/commit/5f546ee905cb2a43d40107901e8b5526496fbbc0), the simulation is linked against CERN's data analysis framework [ROOT](https://root.cern.ch) version 5.34/36. Therefore, it has to be installed following the instructions on the website: [Building ROOT](https://root.cern.ch/building-root). The latest release of ROOT 5 is [ROOT 5.34/36](https://root.cern.ch/content/release-53436). Whether the versions in the Ubuntu/Debian package repositories ("root-system") are sufficient was not tested by now.
 
