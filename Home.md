@@ -10,6 +10,10 @@ The project aims to simulate the readout architecture of synchronous detector ch
 * optionally the detector's state machine
 * parameters for the event generator
 
+The simulation framework is being developed at Karlsruhe Institute of Technology (KIT) by Rudolf Schimassek and Felix Ehrler in the ASIC and Detector Laboratory (ADL).
+It originated in an idea of how to improve a detector's performance without adding more output lines, but by changing the conceptual design. This concept was implemented in a sensor and while testing the produced sensor, some design aspects turned out to be suboptimal. To improve this concept - and to unleash the creativity of other sensor designers - this simulation framework was initiated.
+At last - for the readers not familiar with developments at the ADL: The idea was the PPtB readout (Parallel Pixel to Buffer).
+
 ## Analysis Scripts
 As the simulation framework is built to be versatile, analysis scripts are to be written by the user. 
 For this, the Hit class can be reused: It has a constructor with a string as a parameter. This string is one line from the output files of the simulation. This way, the data can be accessed easier when using C++ analysis scripts as in the ROOT data analysis framework.
