@@ -19,5 +19,6 @@ In order to enable other analyses, the Hit class is written without the use of C
 The data format consists of basic information about the hit (eventID, time stamp, charge, dead time), the address (split up to the different buffer address names) and the readout time stamps for each buffer structure. Most outputs are timestamps when the hit arrived in a specific buffer, but some are different:
 * lost hits include a time stamp when they were lost. This time stamp can be named "merged" in case of PPtB (parallel Pixel to Buffer) readout, or "bufferFull" in case all buffers are occupied.
 * For priority buffers, the index of the buffer index is also saved in the readout part where the "time stamp name" consists of the buffer's address name and the string "_bufferNumber"
+* One additional piece of information added when loading the data with the Evaluation class is, that an additional readout time stamp "Trigger" is added. It contains the information whether it was a triggered event or not. As this information is only available in the output of the event generator, only for those hits this flag can be non-zero.
 
 To use the Hit class in an own ROOT script, the "hit.cpp" from the ROME sources can be included and its functionality can be used.
