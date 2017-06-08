@@ -8,6 +8,7 @@ This class provides loading and simple analysis functionality for the result fil
 * Normalised integration curves of 1D histograms
 * Plotting of generated objects (TGraph, TH1, TH2) to avoid the formatting by hand
 * Extraction of single pixel hits from group hits
+* For ROOT supporting C++11 (cmake flag `-Dcxx11=ON`) also loading directly from an zip archive is possible
 
 ## The Hit Class
 
