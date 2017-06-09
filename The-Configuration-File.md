@@ -185,6 +185,7 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
     * the first entry in the tree to use as the parameter `"firstelement"`. Its standard value is "0".
     * the number of elements starting from the first element to use is specified with the parameter `"numelements"`. Its default value is "-1", indicating the use of all elements after the first element.
     * the event times are generated in the same way as for the particle tracks. The parameter `"starttime"` specifies the earliest time possible for the first event. The default value is "0".
+    * The position of the module in the tracker can be specified with the parameter `"eta"` running from 1 to 21. The modules 1 to 8 are quad modules, the other are inclined double modules. For the value 0 (which is the default value) data for all eta values is used.
     * The last option is to sort the resulting pixel hits chronologically. This is done via the boolean parameter `"sort"`. By default, the events are not sorted.
 
 ### Triggered Signal Generation
