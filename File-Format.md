@@ -23,3 +23,19 @@ The data format consists of basic information about the hit (eventID, time stamp
 * One additional piece of information added when loading the data with the Evaluation class is, that an additional readout time stamp "Trigger" is added. It contains the information whether it was a triggered event or not. As this information is only available in the output of the event generator, only for those hits this flag can be non-zero.
 
 To use the Hit class in an own ROOT script, the "hit.cpp" from the ROME sources can be included and its functionality can be used.
+
+## The ROOT File
+Alternatively to the toy MC data generator, charge distributions can be supplied as ITkEvents. Those are supplied in a ROOT file as a TTree object. Apart from this, information on the used pixels can be provided.
+### Additional information
+All additional information is optional, but without a specified pixel size, the size will be assumed to be 5 x 5 x 50 µm³. Used parameters are:
+* "eta_dim": the width of the pixels in micrometers (eta - along the beam axis)
+* "phi_dim": with height of the pixels in micrometers (phi - azimuthal direction)
+* "thickness": the thickness of the depletion zone of the detector in micrometers
+
+### Event Data
+The event data consists of a tree with branches:
+* "eventId" specifying the time/event grouping (Uint)
+* "eta_module" specifying the position of the module in the direction of the beam axis as an index (UChar)
+* "eta_index" giving the index of the pixel in the module in eta direction. Multiply this number with the "eta_dim" value to get the position on the module in micrometers (UShort).
+* "phi_index" giving the index of the pixel in the module in phi direction. As `eta_index`, this is an index without unit (UShort).
+* "charge" giving the amount of charge deposited in the pixel as the number of electrons (float).
