@@ -10,6 +10,9 @@ This class provides loading and simple analysis functionality for the result fil
 * Extraction of single pixel hits from group hits
 * For ROOT supporting C++11 (cmake flag `-Dcxx11=ON`) also loading directly from an zip archive is possible
 
+When plotting several graphs, histograms,... in one canvas, the class also provides functionality to add plots to an existing canvas using the `AddPlot()` methods. There, the presence of the drawing option "same" is checked and added if necessary and therefore this option can be omitted when using the `AddPlot()` methods.
+All Plotting methods also include legend handling, i.e. if a TLegend object is passed, an entry for the currently plotted object is generated. At the end of the plotting, the TLegend object can be plotted using the `AddLegend()` method.
+
 ## The Hit Class
 
 Hits can not only be loaded from files but also added and accessed individually. Access methods for hit properties are not necessary, as the hit object provides this functionality itself.
@@ -31,6 +34,8 @@ All additional information is optional, but without a specified pixel size, the 
 * "eta_dim": the width of the pixels in micrometers (eta - along the beam axis)
 * "phi_dim": with height of the pixels in micrometers (phi - azimuthal direction)
 * "thickness": the thickness of the depletion zone of the detector in micrometers
+
+All fields are supposed to be a TVectorF object with the information in the first position of the vector.
 
 ### Event Data
 The event data consists of a tree with branches:
