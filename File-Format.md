@@ -13,6 +13,8 @@ This class provides loading and simple analysis functionality for the result fil
 When plotting several graphs, histograms,... in one canvas, the class also provides functionality to add plots to an existing canvas using the `AddPlot()` methods. There, the presence of the drawing option "same" is checked and added if necessary and therefore this option can be omitted when using the `AddPlot()` methods.
 All Plotting methods also include legend handling, i.e. if a TLegend object is passed, an entry for the currently plotted object is generated. At the end of the plotting, the TLegend object can be plotted using the `AddLegend()` method.
 
+An example of the use of the Evaluation class in a ROOT script can be found in [test.cpp](https://github.com/RSKIT/Readout_Simulation/blob/master/test.cpp).
+
 ## The Hit Class
 
 Hits can not only be loaded from files but also added and accessed individually. Access methods for hit properties are not necessary, as the hit object provides this functionality itself.
