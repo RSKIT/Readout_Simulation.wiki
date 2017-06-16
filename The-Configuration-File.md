@@ -53,7 +53,10 @@ Additionally, it can contain a Combinatory Logic node: `<PixelLogic/>`. Its purp
 This `<PixelLogic/>` node has a parameter `"operator"` which provides the logic operation between the signals inside of it. The options are "Or", "And", "Xor", "Nor", "Nand", "Xnor" and "Not". They apply between all objects inside this node (except for the not which takes into account only the first object).
 Inside the node, `<Pixel/>` nodes and subordinate `<PixelLogic/>` nodes are allowed.
 The `<Pixel/>` node differs slightly from the one outside the `<PixelLogic/>` node as it only provides the address (parameter `"addr"`) and the ownership of the pixel (boolean parameter `"own"`). These "pixels" are only addresses of pixels which have to be defined in the readoutcell containing this `<PixelLogic/>` node.
-The default value for `"own"` is false. Only pixels with `own="1"` contribute to the resulting group address pattern. The other pixels are for reference. One use case is to use pixels of neighbouring groups to determine where the hit is to be saved. In this case the neighbouring pixels will be defined a second time as a reference pixel in the other group with `own="0"`. For ownership, it is sufficient to write `own="1"` only at one occurrence of a pixel. To state the non-ownership, `own="1"` needs to be removed everywhere.
+The default value for `"own"` is false. Only pixels with `own="1"` contribute to the resulting group address pattern. The other pixels are for reference. One use case is to use pixels of neighbouring groups to determine where the hit is to be saved. In this case the neighbouring pixels will be defined a second time as a reference pixel in the other group with `own="0"`. For ownership, it is sufficient to write `own="1"` only at one occurrence of a pixel. To state the non-
+ownership, `own="1"` needs to be removed everywhere.
+
+As the simulation only knows combination logic and no data splitting, pixels which contribute to several readout cells have to be defined as many times as the number of readout cells they contribute inside - one time in each readout cell they appear in. This way, the address of the same pixel can be different in every readout cell to ease the definition of the simulation.
 
 ### The Pixel
 The `<Pixel/>` node describes one pixel with its properties.
