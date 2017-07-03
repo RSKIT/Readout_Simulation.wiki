@@ -25,6 +25,7 @@ It has two parameters: The `"filename"` specifies the file name of the archive. 
 The detector is the structure representing the physical chip. It is included as `<Detector/>` node. But instead of writing out data via data lines, the data is written to files if the file names are provided. If they are not, the information will be lost.
 The successfully read out hits are written to the file specified by the parameter `"outputfile"` and the lost hits are written to the file specified by `"losthitfile"`.
 In order to have several detectors in one simulation, the detector has an address which is used in combination with an address name. The address name is set via the parameter `"addrname"` and the address is set by the parameter `"addr"`.
+To avoid reruns of simulations, the addresses of the readout cells can be checked by setting the `"CheckAfterBuild"` parameter to `"1"`. Its default value is `"0"`.
 
 Each data output line is represented by a Readout Cell.
 
