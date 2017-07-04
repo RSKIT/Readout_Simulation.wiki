@@ -8,6 +8,7 @@ This class provides loading and simple analysis functionality for the result fil
 * Normalised integration curves of 1D histograms
 * Plotting of generated objects (TGraph, TH1, TH2) to avoid the formatting by hand
 * Extraction of single pixel hits from group hits
+* Filtering of the hits by any property of the hit objects
 * For ROOT supporting C++11 (cmake flag `-Dcxx11=ON`) also loading directly from an zip archive is possible
 
 When plotting several graphs, histograms,... in one canvas, the class also provides functionality to add plots to an existing canvas using the `AddPlot()` methods. There, the presence of the drawing option "same" is checked and added if necessary and therefore this option can be omitted when using the `AddPlot()` methods.
