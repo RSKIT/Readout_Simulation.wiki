@@ -76,6 +76,7 @@ The other properties are provided as subordinate nodes:
 ### The Multiplication Node
 To reduce the amount of text necessary for the description of the whole detector, structures of readout cells and pixels can be multiplied and shifted. For this an `<NTimes/>` node is written around the structure to multiply.
 Its parameter `n` provides the number of instances of the structure are to generate and the parameters `"x"`, `"y"` and `"z"` provide the shift between two neighbouring structures.
+Without `"n"` being specified, nothing will be added to the detector independent from what is inside the multiplication node.
 The address of the top structure(s) are incremented for each copy starting at the provided value.
 
 The multiplication node can also directly contain itself to rapidly generate for example subcolumns:
@@ -89,6 +90,9 @@ The multiplication node can also directly contain itself to rapidly generate for
 </NTimes>
 ```
 This example generates 100 pixels with a pitch of 40 µm and then copies the 100 pixels to form an arrangement of 2 times 100 pixels.
+
+Another feature of the multiplication node is to shift a structure:
+If the number of instances `"n"` is specified as `0`, the contents of the `<NTimes/>` node are shifted by the specified vector.
 
 ## The State Machine
 The state machine is defined in the `<StateMachine/>` node. It consists of an arbitrary number of states. The transitions belong to the states and are therefore not included directly in the state machine but in the states.
