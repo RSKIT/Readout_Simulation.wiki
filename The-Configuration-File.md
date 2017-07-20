@@ -1,3 +1,6 @@
+!!! ATTENTION !!!
+The parameters involved with Sorted Readout are not included in the source code by now! This feature still needs some testing.
+
 The root node of the tree is the `<Simulation/>` node containing all information about one simulation. To start several simulations at once, a separate XML file has to be created for each of them. For more information see [Home/Batch Processing](https://github.com/RSKIT/Readout_Simulation/wiki/Home).
 
 ## The Log File
@@ -44,6 +47,7 @@ The detector is the structure representing the physical chip. It is included as 
 The successfully read out hits are written to the file specified by the parameter `"outputfile"` and the lost hits are written to the file specified by `"losthitfile"`.
 In order to have several detectors in one simulation, the detector has an address which is used in combination with an address name. The address name is set via the parameter `"addrname"` and the address is set by the parameter `"addr"`.
 To avoid reruns of simulations, the addresses of the readout cells can be checked by setting the `"CheckAfterBuild"` parameter to `"1"`. Its default value is `"0"`.
+For sorted readout, the detector has a FIFO implemented which is called "trigger table". Its purpose is to only read out hits belonging to the same time stamp at a time. This feature is used by the "Sorted" ROC readout scheme. The length of this FIFO can be specified using the parameter `"TriggerTableLength"` where the default value is "0".
 
 Each data output line is represented by a Readout Cell.
 
@@ -63,6 +67,8 @@ The parameter for this is `"buffertype"`. The default value is the FIFO buffer a
     - The second option is "NoOverWrite" where the hits are always read and deleted from the subordinate structure but only written in the own buffer if there is space available. If there is no space, the hits are lost and their loss is logged in the "losthitfile" of the detector.
     - The third option is "OverWrite" where the oldest hit in the own buffer structure is replaced by the new one.
     - The fourth option is "OneByOne" which is used to connect buffers of the same "queuelength" in parallel. The simulation will abort when those lengths do not match or several subordinate readout cells exist. A use case of this is that two consecutive flags exist in a buffer which is implemented several times in parallel on the detector. In this case, the buffer index is not saved a second time as it is the same as for the subordinate buffer.
+    - The fifth option is the "Token" readout which uses a token going through the subordinate readout cells for the readout instead of always starting at the beginning.
+    - The sixth option is "Sorted" readout. This Readout Type requires the detectors `"TriggerTableLength"` parameter to be the size of the FIFO to use. Using this readout method, only the hits with the event time stamp matching the first time stamp in the FIFO will be read out. For a "TriggerTableLength" equal to 0, the system behaves as a "NoFullRead" readout cell would behave.
 * To include delays in a readout buffer or a triggered readout, a delay can be added via the parameter `"ReadoutDelay"`. With a value larger than zero, the hit occupies the buffer, but a read attempt will return an invalid hit. Only after the specified delay the hit can be read out again. The standard value is "0", but if the hit is to be read out in the same clock cycle as it is shifted in the readout cell, this value has to be set to "-1".
 * Triggered readout can also be implemented where a trigger signal has to be present at the time at which the hit would become readable in its current buffer. The boolean parameter for this is `"Triggered"`. Its default value is false.
 
@@ -140,11 +146,14 @@ The detector control commands are:
 * `loadpixel`: This command transfers pixel hits form the pixels to their parent readout cell in all detectors. The other parameters are not used. If a hit was transferred from a pixel the register "loadpixel" is set to 1. If no hit was loaded, this register is set to 0.
 * `loadcell`: This command transfers hits from readoutcells to their parent readout cell. The address name of the parent is given in `"parameter"`. `"value"` is not used here. If at least one hit was transferred to a readout cell with the address name given in `parameter`, the register `"loadcell_" + parameter` will be set to 1. Without a hit transferred, it will be 0.
 * `readcell`: Loads one hit from the top readout cell in the detectrs and saves it to the file containing the successfully read out hits. The other parameters are not used. If at least one hit was read, the register "readcell" is set to 1. If no hit was read, it is set to 0.
+* `nexttriggertimestamp`: removes the first element from the trigger time stamp FIFO to go to the next time stamp. This will only affect detectors with a trigger table length larger than 0 and at least one readout cell of the ROCReadout type "SortedROCReadout".
 
 #### Output Commands
 To give the user an insight into what is going on inside the simulated detector, also some commands to write to the command line are provided:
 * `cout` will write the text in `"parameter"` to the command line. For `"value"` not zero an end line character will be added
 * `printhitsavailable` counts the hits in a specific kind of buffer given by the address name in `"parameter"`. If `"parameter"` equals the empty string "", all hits inside the detector are counted. `"value"` again determines whether an end line character is added (not zero) or not (zero).
+* `printtriggertablefront` writes the currently set timestamp for output reading to the command line. The parameter `"value"` determines whether a newline is put afterwards (not zero) or not (zero).
+* `printtriggertableentries` writes the number of timestamps in the trigger table FIFO to the command line. For `"value"` not zero a newline will be added to the output.
 * `printcounter` writes the value of the counter specified in `"parameter"` to the command line. If the counter does not exist, zero will be returned. `"value"` determines the adding of the end line character (add for not zero)
 
 ### State Transitions
@@ -169,9 +178,10 @@ Any other text string in `"relation"` parameter will be casted as an invalid rel
 The Condition is binary. It has a left value and a right value with are compared using the operator specified in `"relation"`. The left value is defined in the `<Lvalue/>` node and the right value is defined in the `<Rvalue/>` node.
 Those values can originate from three sources:
 * a constant number can specified as `"value"` parameter of `<Lvalue/>` or `<Rvalue/>`
-* a subordinate command node where only two text strings are allowed:
+* a subordinate command node where only three text strings are allowed:
     * `getcountervalue`: puts the value of the counter specified in `"parameter"` in the comparison.
     * `hitsavailable`: puts the number of hits in a specific kind of buffer in the comparison. The kind of buffer is specified in `"parameter"` where an address name or an empty string for all buffers is to be put.
+    * `triggertablefront`: puts the current trigger time stamp for readout in the comparison.
 * a nested comparison node. To enable complex logic, the comparison structure is build recursive
 ```
 <Comparison relation="And">
