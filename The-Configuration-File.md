@@ -1,6 +1,3 @@
-!!! ATTENTION !!!
-The parameters involved with Sorted Readout are not included in the source code by now! This feature still needs some testing.
-
 The root node of the tree is the `<Simulation/>` node containing all information about one simulation. To start several simulations at once, a separate XML file has to be created for each of them. For more information see [Home/Batch Processing](https://github.com/RSKIT/Readout_Simulation/wiki/Home).
 
 ## The Log File
