@@ -181,7 +181,9 @@ Those values can originate from three sources:
 * a subordinate command node where only three text strings are allowed:
     * `getcountervalue`: puts the value of the counter specified in `"parameter"` in the comparison.
     * `hitsavailable`: puts the number of hits in a specific kind of buffer in the comparison. The kind of buffer is specified in `"parameter"` where an address name or an empty string for all buffers is to be put.
-    * `triggertablefront`: puts the current trigger time stamp for readout in the comparison.
+    * `gettriggertablefront`: puts the current trigger time stamp for readout in the comparison.
+    * `gettriggertableentries`: puts the number of trigger time stamps currently saved in the FIFO into the comparison.
+    * `gettriggertablelength`: puts the capacity of the trigger table into the comparison.
 * a nested comparison node. To enable complex logic, the comparison structure is build recursive
 ```
 <Comparison relation="And">
