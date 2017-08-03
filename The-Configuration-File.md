@@ -39,6 +39,11 @@ In order to assure that the addresses used are correct, the `<CheckAddresses/>` 
 Its parameter `"check"` can be set to `"1"` (default value `"0"`) to check the addresses for multiple uses of addresses on all address names.
 This feature can also be requested only for a part of the detector providing the `"CheckAfterBuild"` parameter with a value of `"1"` for the respective readout cell or detector.
 
+## Trigger Signal Sorting
+When including several input sources in the simulation and the event time stamp ranges overlap, the trigger signals can be mixed up causing the simulation to fail.
+To avoid this, sorting of the trigger signals can be applied before the simulation starts.
+This is done using the `<SortTriggerTimeStamps/>` node. It has a boolean parameter `"sort"` which has a default value of "0". Set it to "1" to enable trigger signal sorting.
+
 ## The Detector
 The detector is the structure representing the physical chip. It is included as `<Detector/>` node. But instead of writing out data via data lines, the data is written to files if the file names are provided. If they are not, the information will be lost.
 The successfully read out hits are written to the file specified by the parameter `"outputfile"` and the lost hits are written to the file specified by `"losthitfile"`.
