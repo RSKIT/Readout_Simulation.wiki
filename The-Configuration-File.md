@@ -1,5 +1,32 @@
 The root node of the tree is the `<Simulation/>` node containing all information about one simulation. To start several simulations at once, a separate XML file has to be created for each of them. For more information see [Home/Batch Processing](https://github.com/RSKIT/Readout_Simulation/wiki/Home).
 
+## The Parameter Scanning Node
+To implement a parameter scan (by starting several simulations with a changing parameter) the `<Scan/>` node can be used instead of copying the configuration file and changing the parameter of interest by hand.
+This node has a specific structure which has to be strictly maintained, or the simulation will abort.
+
+To include this feature in the configuration file, the node containing the parameter of interest (not as a parameter of a child node, but the node itself) is replaced by the `<Scan/>` node. The `<Scan/>` node contains `<Value/>` nodes which contain the parameter value(s) to fill in. In addition, the `<Scan/>` node contains an `<Object/>` node which contains the structure which was initially replaced by the `<Scan/>` node.
+The parameters of the `<Scan/>` node are:
+* the `"scanid"` grouping several parameter changes in a file. One application would be to change the output file name together with a parameter. All parameters with the same `"scanid"` are changed at a time. Different `"scanid"`s are changed independently.
+* the parameter name(s). It is possible to change several parameters at once. Therefore the parameter names are provided as `"parameter1"`, `"parameter2"` and so on without skipping numbers because the first missing number stops the search for further parameters.
+
+The `<Value/>` node has a similar parameter naming:
+For every `"parameter[x]"` in the `<Scan/>` node there has to be a `"val[x]"` in each `<Value/>` node.
+
+An example is shown here. This will result in two simulations. The first one is for `x="40" y="120"` and the second one is for `x="50" y="130"`:
+```
+<Scan scanid="1" parameter1="x" parameter2="y">
+    <Value val1="40" val2="120"/>
+    <Value val1="50" val2="130"/>
+    <Object>
+        <NTimes x="40" y="120">
+            ...
+        </NTimes>
+    </Object>
+</Scan>
+```
+The parameters to change do not have to be included in the structure inside `<Object/>` as they are set during loading.
+In the output of the configuration, the current setting is set in the child node of `<Object/>`.
+
 ## The Log File
 To write some information about the simulation to a file, a child node is added to the Simulation node.
 This node has the name `<Logging/>` and the parameter `"filename"` specified the name of the file to write the log to.
