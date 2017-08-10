@@ -249,8 +249,10 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
 * The time between the events can be changed using the `<EventRate/>` node. It sets the decay constant for an exponential decay forming the distribution of the time differences between events. The parameter `"f"` is the average number of events per time stamp. Whether this value is the absolute value for the whole detector or only a value per square micrometer depends on the boolean parameter `"absolute"`: For `absolute="0"` the value is interpreted as rate per area and for "1" it is used as absolute rate which is the default setting.
 * The event generation depends on random numbers. For those, a seed value can be specified in the `<Seed/>` node. Its parameter `"x0"` sets the seed if its value is not equal to zero. For a value of "0", the seed is taken from the current time.
 * The total number of events is specified in the `<NumEvents/>` node and its parameter `"n"`. The earliest time possible for the first event is specified with the parameter `"start"`.
-* In addition to the newly generated tracks, pre-generated hits can be loaded from files. This is done using the `<InputFile/>` node. It has three parameters of which two are optional. The file to load from is specified by the parameter `"filename"`. The optional parameters are `"timeshift"` which denotes the time to add to the event timestamps from the file and the boolean parameter `"sort"` which will trigger sorting of the whole event queue after the loading of the file. Its default value is true. However, the new events are generated after loading the XML file and therefore the new events are not sorted with the loaded hits.
-* The third option is to include events from physics simulation output. To be more precise, data from ITk simulations stored in ROOT-trees can be used. This is done adding a `<ITkEvents/>` node: Its parameters are
+
+### Alternative Event Generation Options
+* In addition to the newly generated tracks, pre-generated hits can be loaded from files. This is done using the `<InputFile/>` node. It has three parameters of which two are optional. The file to load from is specified by the parameter `"filename"`. The optional parameters are `"timeshift"` which denotes the time to add to the event timestamps from the file and the boolean parameter `"sort"` which will trigger sorting of the whole event queue after the loading of the file. Its default value is true.
+* The second alternative is to include events from physics simulation output. To be more precise, data from ITk simulations stored in ROOT-trees can be used. This is done adding a `<ITkEvents/>` node: Its parameters are
     * the `"filename"` of the ROOT file containing the data
     * the first entry in the tree to use as the parameter `"firstelement"`. Its standard value is "0".
     * the number of elements starting from the first element to use is specified with the parameter `"numelements"`. Its default value is "-1", indicating the use of all elements after the first element.
@@ -258,6 +260,7 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
     * The position of the module in the tracker can be specified with the parameter `"eta"` running from 1 to 21. The modules 1 to 8 are quad modules, the other are inclined double modules. For the value 0 (which is the default value) data for all eta values is used.
     * To avoid several clusters at once, the cluster data can be separated spatially using the parameter `"regroup"`. It describes the maximum distance between neighbouring hits in a cluster in micrometers. For values `<= 0` this feature is turned of. The default value is 0.
     * The last option is to sort the resulting pixel hits chronologically. This is done via the boolean parameter `"sort"`. By default, the events are not sorted.
+    * **Important**: For the generation of events from ITk data, also the `<EventRate/>` node is necessary and the inclusion of the `<Seed/>` node is advised to get comparable results when running e.g. parameter scans.
 
 ### Triggered Signal Generation
 For simulations with triggered readout cells, also trigger information can be generated for the events. This is done using three nodes:
@@ -265,11 +268,13 @@ For simulations with triggered readout cells, also trigger information can be ge
 * The `<TriggerDelay/>` node sets the time shift of the trigger signal start compared to the event time stamp. The delay is set via the `"delay"` parameter. The unit is timestamps.
 * The length of the trigger signal is set via the `<TriggerLength/>` node and its parameter `"length"`. Its unit is again timestamps.
 
-### Evaluation Settings for the Particle Tracks
-For the evaluation of the events also several parameters exist which for example control the duration of the calculation:
+### Evaluation Settings for the Charge Distributions
+For the evaluation of the events also several parameters exist which for example control the duration of the calculation. Some are only of interest for the particle track event generation:
 * The `<CutOffFactor/>` node defines the number of sigmas after which the charge distribution is set to zero to save computation effort. This number is passed via the parameter `"numsigmas"`.
 * The `<ChargeScale/>` node scales the charge generated by the track to be in appropriate units or to calibrate the simulation. This factor is written in the parameter `"scale"`.
 * The precision of the calculation can be adjusted using the `<MinSize/>` node. Its parameter `"diagonal"` specified the maximum length of the space diagonal for a volume element in which the charge distribution is assumed to be constant. The parameter is given in micrometers.
+
+Other options are available also for ITk data evaluation:
 * To speed up the process, the event generation is running in parallel on several cores. The number of threads used for the calculations can be changed using the `<Threads/>` node. The parameter `"n"` sets the number of threads to use. Putting zero will result in the use of as many threads as the hardware supports (hardware concurrency) which is also the default setting.
 * The dead time of the pixel is 20 timestamps by default and independent from the amount of charge in the pixel. This can be changed providing a dead time curve in a `<DeadTimeCurve/>` node. The curve is described using a number of set points for a q-spline (at least 3 points necessary, or it is ignored). The node has two optional parameters `"filename"` and `"resolution"` which when provided are used to write the resulting spline function to the file specified in `"filename"` with the resolution provided in `"resolution"`. The default value for `"resolution"` is 0.1.
 The points are inserted as `<Point/>` nodes where the amount of charge is provided as parameter `"charge"` and the dead time as parameter `"time"` in charge units as set in `<ChargeScale/>` and in timestamps.
