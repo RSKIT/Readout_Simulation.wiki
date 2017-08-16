@@ -37,9 +37,12 @@ The files can also be provided using pipelining of the bash console: The names o
 
 `ls simulation*.xml | ./build/rome`
 
-A combination of the two methods is not implemented. If one argument is passed, the file names passed through pipelining are ignored.
+When using both command line arguments and pipelined arguments, the command line arguments are applied before the pipelined argumens.
 
 The files are loaded just in time, i.e. when two files are passed to the simulation at once, the second file is loaded when the first simulation finished.
+Also for parameter scans, the input file is loaded again for every parameter set.
+Changes in the configuration file made during the simulation execution are therefore included from the next simulation started after the file change.
+The configuration file output in the archive is not corrupted by changes on input files during the simulation.
 
 ## Installation
 Since commit [5f546ee905cb2a43d40107901e8b5526496fbbc0](https://github.com/RSKIT/Readout_Simulation/commit/5f546ee905cb2a43d40107901e8b5526496fbbc0), the simulation is linked against CERN's data analysis framework [ROOT](https://root.cern.ch) version 5.34/36. Therefore, it has to be installed following the instructions on the website: [Building ROOT](https://root.cern.ch/building-root). The latest release of ROOT 5 is [ROOT 5.34/36](https://root.cern.ch/content/release-53436). Whether the versions in the Ubuntu/Debian package repositories ("root-system") are sufficient was not tested by now. For the compilation of ROOT, including the C++11 flag can be useful (cmake flag `-Dcxx11=ON`) in order to use C++11 standard in ROOT scripts.
