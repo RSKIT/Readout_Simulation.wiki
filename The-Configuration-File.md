@@ -264,7 +264,7 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
 
 ### Triggered Signal Generation
 For simulations with triggered readout cells, also trigger information can be generated for the events. This is done using three nodes:
-* The `<TriggerProbability/>` node sets the probability for the generation of a trigger signal per event. Its parameter `"p"` is the normalised probability.
+* The `<TriggerProbability/>` node sets the probability for the generation of a trigger signal per event. Its parameter `"p"` is the normalised probability. The other parameter is `"triggeronclusters"` which determines whether a trigger is generated for a cluster (`"1"`) or for a time stamp (`"0"`). The default value is `"1"`.
 * The `<TriggerDelay/>` node sets the time shift of the trigger signal start compared to the event time stamp. The delay is set via the `"delay"` parameter. The unit is timestamps.
 * The length of the trigger signal is set via the `<TriggerLength/>` node and its parameter `"length"`. Its unit is again timestamps.
 
