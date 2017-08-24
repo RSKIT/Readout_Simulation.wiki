@@ -26,5 +26,5 @@
     3. [Triggered Signal Generation](https://github.com/RSKIT/Readout_Simulation/wiki/The-Configuration-File#triggered-signal-generation)
     4. [Evaluation Settings for Charge Distributions](https://github.com/RSKIT/Readout_Simulation/wiki/The-Configuration-File#evaluation-settings-for-the-charge-distributions)
 ### [Quick Start Guide](https://github.com/RSKIT/Readout_Simulation/wiki/Quick-Start-Guide)
-### [File Format](https://github.com/RSKIT/Readout_Simulation/wiki/File-Format)
+### [File Format and Evaluation Class](https://github.com/RSKIT/Readout_Simulation/wiki/File-Format)
 ### [Adding Readout Cell Implementations](https://github.com/RSKIT/Readout_Simulation/wiki/Add-ReadoutCell-Implementations)
