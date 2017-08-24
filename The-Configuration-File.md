@@ -146,7 +146,7 @@ Another feature of the multiplication node is to shift a structure:
 If the number of instances `"n"` is specified as `0`, the contents of the `<NTimes/>` node are shifted by the specified vector.
 
 ## The State Machine
-The state machine is defined in the `<StateMachine/>` node. It consists of an arbitrary number of states. The transitions belong to the states and are therefore not included directly in the state machine but in the states.
+The state machine is defined in the `<StateMachine/>` node inside the detector node. It consists of an arbitrary number of states. The transitions belong to the states and are therefore not included directly in the state machine but in the states.
 The states are executed on the rising edge of the clock driving the state machine.
 On every execution step, the state transitions are checked and if no transition fits an error is thrown and the simulation is aborted.
 
