@@ -263,6 +263,8 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
     * The last option is to sort the resulting pixel hits chronologically. This is done via the boolean parameter `"sort"`. By default, the events are not sorted.
     * **Important**: For the generation of events from ITk data, also the `<EventRate/>` node is necessary and the inclusion of the `<Seed/>` node is advised to get comparable results when running e.g. parameter scans.
 
+Note that even though the events are sorted internally, the output is not sorted.
+
 ### Triggered Signal Generation
 For simulations with triggered readout cells, also trigger information can be generated for the events. This is done using three nodes:
 * The `<TriggerProbability/>` node sets the probability for the generation of a trigger signal per event. Its parameter `"p"` is the normalised probability. The other parameter is `"triggeronclusters"` which determines whether a trigger is generated for a cluster (`"1"`) or for a time stamp (`"0"`). The default value is `"1"`.
