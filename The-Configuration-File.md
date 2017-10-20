@@ -270,12 +270,21 @@ Events are generated from a line in 3D space from which a Gaussian charge distri
     * To avoid several clusters at once, the cluster data can be separated spatially using the parameter `"regroup"`. It describes the maximum distance between neighbouring hits in a cluster in micrometers. For values `<= 0` this feature is turned of. The default value is 0.
     * The last option is to sort the resulting pixel hits chronologically. This is done via the boolean parameter `"sort"`. By default, the events are not sorted.
     * **Important**: For the generation of events from ITk data, also the `<EventRate/>` node is necessary and the inclusion of the `<Seed/>` node is advised to get comparable results when running e.g. parameter scans.
+* A third option is to used preprocessed ITk data already including pile-up. For this input format the following parameters are available:
+    * the `"filename"` of the ROOT file containing the data
+    * the first entry in the tree to use as the parameter `"firstelement"`. Its standard value is "0".
+    * the number of elements starting from the first element to use is specified with the parameter `"numelements"`. Its default value is "-1", indicating the use of all elements after the first element.
+    * the number of events to generate from the input data is specified using `"numeventstogenerate"`. Its standard value is the number of events loaded from the input file.
+    * the time relation between the simulation time stamp and the bunch crossing time stamp of the input data is specified using the parameter `"freqscaling"`. Its default value is "1". This value is >1 for a state machine clock faster than the time stamp clock.
+    * the module to use can be specified using the parameters `"eta"` and `"phi"`. Valid values are 0 to 53 for `"phi"` and "-1" corresponds to random use of any "phi" module index in the data. Valid values for `"eta"` run from 1 to 8 for quad modules and from 9 to 21 for double modules. "0" corresponds to the use of event data for any eta index.
+    * the output can be sorted setting the boolean parameter `"sort"` to "1".
+    * **Important**: The `<EventRate/>` node is replaced by the frequency scaling in `"freqscaling"` parameter.
 
 Note that even though the events are sorted internally, the output is not sorted.
 
 ### Triggered Signal Generation
 For simulations with triggered readout cells, also trigger information can be generated for the events. This is done using three nodes:
-* The `<TriggerProbability/>` node sets the probability for the generation of a trigger signal per event. Its parameter `"p"` is the normalised probability. The other parameter is `"triggeronclusters"` which determines whether a trigger is generated for a cluster (`"1"`) or for a time stamp (`"0"`). The default value is `"1"`.
+* The `<TriggerProbability/>` node sets the probability for the generation of a trigger signal per event. Its parameter `"p"` is the normalised probability. The other parameter is `"triggeronclusters"` which determines whether a trigger is generated for a cluster (`"1"`) or for a time stamp (`"0"`). The default value is `"1"`. **Important**: the `<ProcessedITkEvents/>` node uses data already decorated with trigger information, therefore this value is ignored. But the other two values are used.
 * The `<TriggerDelay/>` node sets the time shift of the trigger signal start compared to the event time stamp. The delay is set via the `"delay"` parameter. The unit is timestamps.
 * The length of the trigger signal is set via the `<TriggerLength/>` node and its parameter `"length"`. Its unit is again timestamps.
 
