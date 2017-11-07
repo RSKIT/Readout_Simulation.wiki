@@ -205,7 +205,7 @@ Inside the state transition, there are one condition for the transition to the n
 The state transition has only one condition. If several conditions are provided only the last one will be used.
 
 #### Conditions
-The `<Condition/>` defines conditional statements for the state transitions. The relation operator is provided via the parameter `"relation"`. For this parameter several options exist:
+The `<Comparison/>` defines conditional statements for the state transitions. The relation operator is provided via the parameter `"relation"`. For this parameter several options exist:
 * "Smaller"
 * "SmallerEqual"
 * "Larger"
@@ -284,7 +284,7 @@ Note that even though the events are sorted internally, the output is not sorted
 
 ### Triggered Signal Generation
 For simulations with triggered readout cells, also trigger information can be generated for the events. This is done using three nodes:
-* The `<TriggerProbability/>` node sets the probability for the generation of a trigger signal per event. Its parameter `"p"` is the normalised probability. The other parameter is `"triggeronclusters"` which determines whether a trigger is generated for a cluster (`"1"`) or for a time stamp (`"0"`). The default value is `"1"`. **Important**: the `<ProcessedITkEvents/>` node uses data already decorated with trigger information, therefore this value is ignored. But the other two values are used.
+* The `<TriggerProbability/>` node sets the probability for the generation of a trigger signal per event. Its parameter `"p"` is the normalised probability. The other parameter is `"triggeronclusters"` which determines whether a trigger is generated for a cluster (`"1"`) or for a time stamp (`"0"`). The default value is `"1"`. **Important**: the `<ProcessedITkEvents/>` node uses data already decorated with trigger information, therefore this value is not necessary. If it is provided nevertheless, it overrides the trigger information from the input file. 
 * The `<TriggerDelay/>` node sets the time shift of the trigger signal start compared to the event time stamp. The delay is set via the `"delay"` parameter. The unit is timestamps.
 * The length of the trigger signal is set via the `<TriggerLength/>` node and its parameter `"length"`. Its unit is again timestamps.
 
