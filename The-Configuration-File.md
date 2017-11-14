@@ -27,6 +27,12 @@ An example is shown here. This will result in two simulations. The first one is 
 The parameters to change do not have to be included in the structure inside `<Object/>` as they are set during loading.
 In the output of the configuration, the current setting is set in the child node of `<Object/>`.
 
+In addition, the sub-simulations to execute can be restricted using the `<SubSimulations/>` node.
+Its two parameters `"firstsimulation"` and `"lastsimulation"` refer to the sub-simulation index as printed to the terminal output during simulation execution.
+The index corresponding to the first simulation is "0" and "lastsimulation" is the first simulation not executed any more when starting to count from 0.
+If one value is not provided, it is set to the most extreme value.
+This is "0" for "firstsimulation" and the end for "lastsimulation".
+
 ## The Log File
 To write some information about the simulation to a file, a child node is added to the Simulation node.
 This node has the name `<Logging/>` and the parameter `"filename"` specified the name of the file to write the log to.
