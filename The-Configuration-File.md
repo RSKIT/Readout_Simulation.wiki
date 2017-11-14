@@ -158,6 +158,8 @@ If the number of instances `"n"` is specified as `0`, the contents of the `<NTim
 The state machine is defined in the `<StateMachine/>` node inside the detector node. It consists of an arbitrary number of states. The transitions belong to the states and are therefore not included directly in the state machine but in the states.
 The states are executed on the rising edge of the clock driving the state machine.
 On every execution step, the state transitions are checked and if no transition fits an error is thrown and the simulation is aborted.
+To implement several independent state machines, add several `<StateMachine>…</StateMachine>` blocks.
+The states are kept in a common container, therefore the state names have to be unique over all used state machines.
 
 ### State Machine States
 A state machine state consists of commands to execute and state transitions indicating the next state to go to. It is described as a `<State/>` node with the `"name"` parameter specifying its name. The name is used as a reference for the state, therefore it has to be provided.
