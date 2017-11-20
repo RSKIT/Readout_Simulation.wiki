@@ -105,7 +105,7 @@ This complete structure is written inside the detector and therefore the configu
 
 ### The State Machine
 The state machine is a part of the detector, but due to its complexity, it is described in a separate paragraph.
-It is defines inside the detector node where the order with reference to the pixel geometries does not matter:
+It is defined inside the detector node where the order with reference to the pixel geometries does not matter:
 ```
 <Detector addr="0"...>
     <ROC addrname="ControlUnit"...> ... </ROC>
