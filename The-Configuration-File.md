@@ -213,7 +213,7 @@ Inside the state transition, there are one condition for the transition to the n
 The state transition has only one condition. If several conditions are provided only the last one will be used.
 
 #### Conditions
-The `<Comparison/>` defines conditional statements for the state transitions. The relation operator is provided via the parameter `"relation"`. For this parameter several options exist:
+The `<Condition/>` defines conditional statements for the state transitions. The relation operator is provided via the parameter `"relation"`. For this parameter several options exist:
 * "Smaller"
 * "SmallerEqual"
 * "Larger"
@@ -235,24 +235,24 @@ Those values can originate from three sources:
     * `gettriggertablelength`: puts the capacity of the trigger table into the comparison.
 * a nested comparison node. To enable complex logic, the comparison structure is build recursive
 ```
-<Comparison relation="And">
+<Condition relation="And">
     <Lvalue>
-        <Comparison relation="Smaller">
+        <Condition relation="Smaller">
             <Lvalue>
                 <Action what="getcountervalue" parameter="delay"/>
             </Lvalue>
             <Rvalue value="42"/>
-        </Comparison>
+        </Condition>
     </Lvalue>
     <Rvalue>
-        <Comparison relation="Equal">
+        <Condition relation="Equal">
             <Lvalue value="42"/>
             <Rvalue>
                 <Action what="hitsavailable" parameter=""/>
             </Rvalue>
-        </Comparison>
+        </Condition>
     </Rvalue>
-</Comparison>
+</Condition>
 ```
 The order of `<Lvalue/>` and `<Rvalue/>` does not matter.
 
