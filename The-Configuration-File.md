@@ -195,7 +195,7 @@ The commands to change them are:
 The detector control commands are:
 * `loadpixel`: This command transfers pixel hits from the pixels to their parent readout cell in all detectors. The other parameters are not used. If a hit was transferred from a pixel the register "loadpixel" is set to 1. If no hit was loaded, this register is set to 0.
 * `loadcell`: This command transfers hits from readoutcells to their parent readout cell. The address name of the parent is given in `"parameter"`. `"value"` is not used here. If at least one hit was transferred to a readout cell with the address name given in `parameter`, the register `"loadcell_" + parameter` will be set to 1. Without a hit transferred, it will be 0.
-* `readcell`: Loads one hit from the top readout cell in the detectrs and saves it to the file containing the successfully read out hits. The other parameters are not used. If at least one hit was read, the register "readcell" is set to 1. If no hit was read, it is set to 0.
+* `readcell`: Loads one hit from the top readout cell in the detectors and saves it to the file containing the successfully read out hits. The other parameters are not used. If at least one hit was read, the register "readcell" is set to 1. If no hit was read, it is set to 0.
 * `nexttriggertimestamp`: removes the first element from the trigger time stamp FIFO to go to the next time stamp. This will only affect detectors with a trigger table length larger than 0 and at least one readout cell of the ROCReadout type "SortedROCReadout".
 
 #### Output Commands
