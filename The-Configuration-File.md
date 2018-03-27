@@ -167,7 +167,7 @@ The states are executed on the rising edge of the clock driving the state machin
 On every execution step, the state transitions are checked and if no transition fits an error is thrown and the simulation is aborted.
 To implement several independent state machines, add several `<StateMachine>…</StateMachine>` blocks.
 The states are kept in a common container, therefore the state names have to be unique over all used state machines.
-For each state machine, a starting state can be defined using the `"startstate"` parameter of the `<StateMachine/>``node.
+For each state machine, a starting state can be defined using the `"startstate"` parameter of the `<StateMachine/>` node.
 The content of the parameter is the name of the state. If none is provided the first state not named "synchronisation" will be used.
 
 ### State Machine States
