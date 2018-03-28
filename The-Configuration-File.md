@@ -111,6 +111,7 @@ The parameter for this is `"buffertype"`. The default value is the FIFO buffer a
 * To include delays in a readout buffer or a triggered readout, a delay can be added via the parameter `"ReadoutDelay"`. With a value larger than zero, the hit occupies the buffer, but a read attempt will return an invalid hit. Only after the specified delay the hit can be read out again. The standard value is "0", but if the hit is to be read out in the same clock cycle as it is shifted in the readout cell, this value has to be set to "-1".
 By also adding the parameter `"DelayReference"` providing an address name the reference of this delay can be changed to other values than the time the hit is placed in this buffer. An empty string indicates the insertion time as reference which is the default value. Placing a wrong address name, the reference will be time stamp "-1".
 * Triggered readout can also be implemented where a trigger signal has to be present at the time at which the hit would become readable in its current buffer. The boolean parameter for this is `"Triggered"`. Its default value is false.
+* For usage of PPtB another feature is implemented and accessible via the parameter `"SampleDelay"`: This parameter specifies the delay after the first pixel hit in a group before the pixel comparator outputs are sampled for the resulting address. The standard value is `"0"` and the parameter's unit is timestamps.
 
 #### Combinatory Pixel Logic
 The readout cell node can contain subordinate readout cell nodes, pixel nodes and multiplication nodes.
