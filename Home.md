@@ -37,7 +37,7 @@ The files can also be provided using pipelining of the bash console: The names o
 
 `ls simulation*.xml | ./build/rome`
 
-When using both command line arguments and pipelined arguments, the command line arguments are applied while the pipelined arguments are skipped.
+When using both command line arguments and pipelined arguments, the command line arguments are applied first.
 
 The files are loaded just in time, i.e. when two files are passed to the simulation at once, the second file is loaded when the first simulation finished.
 Also for parameter scans, the input file is loaded again for every parameter set.
