@@ -28,7 +28,8 @@ The data format consists of basic information about the hit (eventID, time stamp
 * If PPtBReadout is used, hits can also be included in several hits read out. This is logged as a hit in the lost hit file with the tag "remerged" and the timestamp at which it was used another time.
 * In case of PPtBReadoutOrBeforeEdge this is not possible. However, instead the readout cell can be dead due to another pixel. Hits lost due to this are marked with a "GroupDead" tag and the timestamp at which they were lost.
 * Another tag related to PPtB readout is "SampleDelayLoss" which marks hits lost due to sampling of the pixels' addresses after the dead time of the hit ended.
-* If a hit is not read at all during the pixel's dead time, the hit is written to the lost hit file with the tag "NotRead" where the timestamp indicates when the next read attempt on the pixel happened
+* If a hit is not read at all during the pixel's dead time, the hit is written to the lost hit file with the tag "NotRead" where the timestamp indicates when the next read attempt on the pixel happened.
+* However, if the hit starts during another hit and ends before it, it is marked as "GroupDeadShort"
 * For priority buffers, the index of the buffer index is also saved in the readout part where the "time stamp name" consists of the buffer's address name and the string "_bufferNumber"
 * One additional piece of information added when loading the data with the Evaluation class is, that an additional readout time stamp "Trigger" is added. It contains the information whether it was a triggered event or not. As this information is only available in the output of the event generator, only for those hits this flag can be non-zero.
 
